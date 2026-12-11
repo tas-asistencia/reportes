@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reporte Juancito Sport 2026</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: informe para el cliente y el equipo, claro y con cifras
+   IDEA el marcador del estadio: cada mes es una entrada con su carrera (inversión) y sus hits (registros)
+   PICTURE marcador grande con barras de inversión por mes y totales a la derecha
+   COLOUR azul noche Juancito, rojo Juancito como acento, azul Juancito de apoyo, blanco
+   TYPE Anton para cifras y títulos + Barlow para texto
+   LAYOUT laptop: título y hallazgo arriba, marcador a todo el ancho; teléfono: todo apilado */
+:root{color-scheme:light dark;--bg:light-dark(#F8F9FC,#040F23);--ink:light-dark(#0b1630,#eef1f7);--soft:light-dark(#4a5670,#B0BBCB);--line:light-dark(#d9dfe9,#1d2a45);--card:light-dark(#ffffff,#0a1832);--red:#DE162D;--blue:#005FBE;--night:#040F23}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--night);color:#F8F9FC;position:relative;overflow:hidden}
+.top::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% -10%,rgba(0,95,190,.45),transparent 70%),linear-gradient(115deg,transparent 62%,rgba(222,22,45,.9) 62%,rgba(222,22,45,.9) 66%,transparent 66%);pointer-events:none}
+.top .wrap{position:relative}
+.brand{display:flex;align-items:center;gap:10px;color:#B0BBCB;font-weight:600;margin:0 0 18px}
+.brand b{background:var(--red);color:#fff;padding:2px 10px;border-radius:4px;font-family:Anton,sans-serif;font-weight:400;letter-spacing:.02em}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:16em;text-wrap:balance}
+.lead{font-size:17px;max-width:62ch;color:#d6dcea;margin:0 0 28px}
+.board{background:#071a3a;border:1px solid #1d3360;border-radius:14px;padding:18px clamp(14px,2.4vw,26px) 10px;box-shadow:inset 0 2px 0 rgba(255,255,255,.04)}
+.row{display:grid;grid-template-columns:minmax(5.5em,8em) minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #16294d}
+.row:first-child{border-top:0}
+.mes{font-family:Anton,sans-serif;font-size:22px;line-height:1.1}
+.mes small{display:block;font-family:Barlow,sans-serif;font-size:13px;color:#B0BBCB;font-weight:600}
+.track{height:30px;background:#0d2550;border-radius:6px;position:relative}
+.bar{height:100%;border-radius:6px;background:linear-gradient(90deg,#c2102a,var(--red));min-width:4px}
+.bar.zero{background:#B0BBCB;opacity:.5}
+.lbl{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:#fff;white-space:nowrap}
+.val{text-align:right}
+.val .num{font-size:clamp(22px,3vw,30px);line-height:1;white-space:nowrap}
+.val small{display:block;font-size:13px;color:#B0BBCB;white-space:nowrap}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:16px}
+.tot div{background:rgba(255,255,255,.06);border-radius:10px;padding:12px 14px}
+.tot .num{font-size:clamp(26px,3.4vw,36px);line-height:1.05;display:block;white-space:nowrap}
+.tot span{font-size:13px;color:#c5cddd}
+.tot .hl{background:var(--red)}
+.tot .hl span{color:#fff}
+.note{font-size:13px;color:#B0BBCB;margin:14px 0 0}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px;border:1px solid var(--line)}
+nav a:hover,nav a:focus-visible{border-color:var(--blue);outline:none;color:var(--blue)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+html{scroll-padding-top:72px}
+.mon{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:clamp(18px,3vw,40px);padding-block:clamp(24px,3.5vw,44px);border-top:1px solid var(--line)}
+.mon:first-of-type{border-top:0}
+.side .tag{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--blue);border-radius:4px;padding:2px 8px;margin-bottom:8px}
+.side h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;margin:0 0 6px}
+.side p{margin:0;color:var(--soft)}
+.side .spent{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.side .spent .num{font-size:30px;line-height:1.1;color:var(--red);white-space:nowrap}
+.side .spent span{display:block;font-size:13px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.cols h3{font-family:Barlow,sans-serif;font-weight:700;font-size:17px;margin:0 0 6px}
+.cols ul{margin:0;padding-left:1.1em}
+.cols li{margin:0 0 6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin:0 0 12px}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpis .num{font-size:26px;line-height:1.1;display:block;white-space:nowrap}
+.kpis span{font-size:13px;color:var(--soft)}
+.alert{border-left:4px solid var(--red);background:var(--card);padding:10px 14px;border-radius:0 8px 8px 0;margin-top:12px}
+.money{background:var(--night);color:#F8F9FC}
+.money h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;margin:0 0 16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid #1d3360;text-align:left}
+th{color:#B0BBCB;font-weight:600;font-size:13px}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.todo{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px;margin-top:22px}
+.todo div{border:1px solid #1d3360;border-radius:10px;padding:12px 14px;color:#d6dcea}
+.todo b{color:#fff}
+.src{font-size:13px;color:var(--soft)}
+.links{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.links h3{font-family:Barlow,sans-serif;font-weight:700;font-size:15px;margin:0 6px 0 0;width:100%}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--blue);font-weight:600;font-size:15px;text-decoration:none}
+.links a:hover,.links a:focus-visible{border-color:var(--blue);outline:none;background:color-mix(in srgb,var(--blue) 10%,var(--card))}
+:root{--blue2:light-dark(#005FBE,#5aa6ff)}.links a{color:var(--blue2)}
+.gal{padding-block:clamp(24px,3.5vw,44px);border-top:1px solid var(--line)}
+.gal h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:16px}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}
+figcaption{font-size:13px;color:var(--soft);margin-top:6px;line-height:1.35}
+@media(max-width:760px){.mon{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.track{grid-column:1/-1;grid-row:2}table{font-size:13px}th,td{padding:8px 6px}}
+@media(prefers-reduced-motion:no-preference){.bar{animation:grow .9s ease-out both}@keyframes grow{from{width:0}}}
+</style>
+</head>
+<body>
+<header class="top band">
+  <div class="wrap">
+    <p class="brand"><b>Juancito Sport</b> Reporte de trabajo e inversión · 2026</p>
+    <h1>USD 7.792,53 en anuncios trajeron 11.729 registros</h1>
+    <p class="lead">Junio, octubre, noviembre y diciembre (hasta el 11). En noviembre los anuncios de la LIDOM se frenaron por un bloqueo de Meta y diciembre arranca con página y anuncios nuevos.</p>
+    <div class="board" id="board" aria-label="Inversión en anuncios por mes"></div>
+    <div class="tot">
+      <div class="hl"><b class="num">USD 7.792,53</b><span>Invertido en anuncios de Meta</span></div>
+      <div><b class="num">11.729</b><span>Registros pagados</span></div>
+      <div><b class="num">USD 0,66</b><span>Costo promedio por registro</span></div>
+      <div><b class="num">+5.100</b><span>Seguidores en Instagram (oct.)</span></div>
+    </div>
+    <p class="note">Inversión y registros: Administrador de anuncios de Meta.</p>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Secciones">
+  <a href="#junio">Junio</a><a href="#octubre">Octubre</a><a href="#noviembre">Noviembre</a><a href="#diciembre">Diciembre</a><a href="#anuncios">Anuncios</a>
+</nav>
+
+<main class="band"><div class="wrap">
+
+<section class="mon" id="junio">
+  <div class="side">
+    <span class="tag">Mundial de fútbol</span>
+    <h2>Junio · La Copa del Fanático</h2>
+    <p>Cinco semanas de preguntas y sorteos entre los que aciertan, con el bono de bienvenida del 100 %.</p>
+    <div class="spent"><b class="num">USD 2.548,70</b><span>La Copa del Fanático USD 2.038,21 + «Los fanáticos también ganan» USD 510,49</span></div>
+  </div>
+  <div>
+    <div class="kpis">
+      <div><b class="num">6.266</b><span>Registros en Meta</span></div>
+      <div><b class="num">USD 0,41</b><span>Por registro</span></div>
+      <div><b class="num">+3.726</b><span>Contactos de WhatsApp</span></div>
+      <div><b class="num">+2.522</b><span>En los grupos</span></div>
+    </div>
+    <div class="cols">
+      <div><h3>Qué hicimos</h3><ul>
+        <li>Estrategia y presentación del Mundial para Juancito.</li>
+        <li>Narrativa «La Copa del Fanático»: una pregunta por semana y sorteo entre los que aciertan.</li>
+        <li>Anuncios estáticos y guiones de video.</li>
+        <li>Página de registro, grupos de WhatsApp y formularios de sorteo (Jersey oficial y «NBA Finales: Pronostica y gana con Juancito»).</li>
+      </ul></div>
+      <div><h3>Resultados (11-jun al 8-jul)</h3><ul>
+        <li>Alcance de +486 mil personas.</li>
+        <li>+26,14 mil visualizaciones.</li>
+        <li>Comunidad de fútbol en WhatsApp con más de 2.500 personas.</li>
+      </ul></div>
+    </div>
+
+    <div class="links"><h3>Dónde se ve</h3><a href="https://drive.google.com/drive/folders/10uXHnsPz0ol901hKcr0LcBCIc8UAx3-Z" target="_blank" rel="noopener">Anuncios (carpeta)</a><a href="https://drive.google.com/file/d/1Os14HPdNfGdHByCC9shE-jSmHIYz181p/view" target="_blank" rel="noopener">Landing (diseño)</a><a href="https://docs.google.com/document/d/1OEIuJzuPPxXt6E46yChYorIRmyiKmpy8GOp_l4WEJJs/edit" target="_blank" rel="noopener">Narrativa</a><a href="https://docs.google.com/presentation/d/1LsSVM9d62O2WlEfBuFhXhx_LRh1zSHS16nat7blp7cw/edit" target="_blank" rel="noopener">Estrategia del Mundial</a><a href="https://drive.google.com/file/d/1SdJiA5EltPZep6S4-PNaXXlLcEWMoDt6/view" target="_blank" rel="noopener">Reporte del Mundial</a><a href="https://drive.google.com/drive/folders/1nwsbZ2MBWOuDe3Z-Ll_T7ayNg-IzVGBT" target="_blank" rel="noopener">Carpeta del Mundial</a></div>
+  </div>
+</section>
+
+<section class="mon" id="octubre">
+  <div class="side">
+    <span class="tag">LIDOM</span>
+    <h2>Octubre · Arranca TÚ SABE’</h2>
+    <p>Concurso de la temporada invernal: gorras y pelotas cada semana, jerseys en la semifinal y la final.</p>
+    <div class="spent"><b class="num">USD 2.512</b><span>Anuncios del concurso TÚ SABE’</span></div>
+  </div>
+  <div>
+    <div class="kpis">
+      <div><b class="num">2.232</b><span>Registros</span></div>
+      <div><b class="num">USD 1,13</b><span>Por registro</span></div>
+      <div><b class="num">24.300</b><span>Seguidores en Instagram (antes 19.200)</span></div>
+      <div><b class="num">6 de 6</b><span>Sorteos realizados</span></div>
+    </div>
+    <div class="cols">
+      <div><h3>Qué hicimos</h3><ul>
+        <li>Narrativa de la temporada «TÚ SABE’» y logo de la campaña.</li>
+        <li>Textos de la página y de las piezas, y anuncios.</li>
+        <li>Página del concurso y grupos de WhatsApp. Lanzamiento el 26 de octubre.</li>
+      </ul></div>
+      <div><h3>Redes</h3><ul>
+        <li>Manejo del Instagram de Juancito con contenido de pelota.</li>
+        <li>+5.100 seguidores nuevos.</li>
+      </ul></div>
+    </div>
+
+    <div class="links"><h3>Dónde se ve</h3><a href="https://drive.google.com/drive/folders/1MURIbjNQw3W91if8e5GwDSmdoQvPXlet" target="_blank" rel="noopener">Anuncios (carpeta)</a><a href="https://docs.google.com/document/d/1hu3IqauKBCZF0wOGB_nydS9f8NqE7EKaJ728xChy_bU/edit" target="_blank" rel="noopener">Copy de la landing</a><a href="https://docs.google.com/document/d/1fu0rW9UobULa70pCrFXGoQwJJQLyCR3m45ehHkn9KEo/edit" target="_blank" rel="noopener">Narrativa TÚ SABE’</a><a href="https://drive.google.com/drive/folders/1gP_cvkclCHmbVK8y9gb2Eld4OxybtUaV" target="_blank" rel="noopener">Logo de la campaña</a><a href="https://drive.google.com/file/d/1-k5EfogQY3mis48LzY66bxW6kFRvEzpT/view" target="_blank" rel="noopener">Reporte de octubre</a><a href="https://drive.google.com/drive/folders/1fGN5aBGWF-njHv6SYjMsmvNSRq-BgGSm" target="_blank" rel="noopener">Carpeta LIDOM</a></div>
+  </div>
+</section>
+
+<section class="mon" id="noviembre">
+  <div class="side">
+    <span class="tag">LIDOM</span>
+    <h2>Noviembre · TÚ SABE’ al aire</h2>
+    <p>Sorteos semanales, contenido diario y anuncios hacia la página del concurso.</p>
+    <div class="spent"><b class="num">USD 2.487</b><span>Anuncios del concurso TÚ SABE’</span></div>
+  </div>
+  <div>
+    <div class="kpis">
+      <div><b class="num">2.346</b><span>Registros</span></div>
+      <div><b class="num">USD 1,06</b><span>Por registro</span></div>
+    </div>
+    <div class="cols">
+      <div><h3>Qué hicimos</h3><ul>
+        <li>Sorteos semanales y contenido diario de pelota.</li>
+        <li>Colaboraciones con la liga y Marcador.</li>
+        <li>Propuesta del 27-nov: contenido que enseñe a registrarse y recargar, activación en el estadio y clase en vivo para abrir cuentas.</li>
+      </ul></div>
+      <div><h3>Bloqueo</h3><ul>
+        <li>19-nov: Meta frenó los anuncios por los logos de los equipos (propiedad intelectual).</li>
+        <li>Luego bloqueó la cuenta publicitaria; los anuncios quedaron detenidos.</li>
+      </ul></div>
+    </div>
+
+    <div class="links"><h3>Dónde se ve</h3><a href="https://drive.google.com/drive/folders/1MURIbjNQw3W91if8e5GwDSmdoQvPXlet" target="_blank" rel="noopener">Anuncios (carpeta)</a><a href="https://docs.google.com/document/d/11FJ1mOeiQF8CMS2ht6ojg82scZbyMHyhT1j9QSNXhbw/edit" target="_blank" rel="noopener">Reunión 20-nov (resultados y bloqueo)</a><a href="https://docs.google.com/document/d/1ZUid8EApGgDLTlr_GonB7my7aDEiPVORPjXOk3VqmEI/edit" target="_blank" rel="noopener">Reunión 27-nov (propuesta)</a></div>
+  </div>
+</section>
+
+<section class="mon" id="diciembre">
+  <div class="side">
+    <span class="tag">Plan B</span>
+    <h2>Diciembre · Página unificada</h2>
+    <p>Concurso, bonos y picks en un solo lugar. Datos hasta el 11 de diciembre.</p>
+    <div class="spent"><b class="num">USD 244,83</b><span>Primer día de la campaña de los 16 anuncios (11-dic)</span></div>
+  </div>
+  <div>
+    <div class="kpis">
+      <div><b class="num">885</b><span>Registros en el primer día</span></div>
+      <div><b class="num">USD 0,28</b><span>Por registro</span></div>
+      <div><b class="num">16</b><span>Anuncios nuevos (32 piezas)</span></div>
+      <div><b class="num">1</b><span>Página al aire: eldatodeportivo.com</span></div>
+    </div>
+    <div class="cols">
+      <div><h3>Qué hicimos</h3><ul>
+        <li>Cuenta nueva de Facebook e Instagram de Juancito para sacar anuncios propios.</li>
+        <li>Una sola página con el concurso TÚ SABE’, los bonos (100 % de bienvenida y 10 % por recarga) y los picks de TeamPicks.</li>
+        <li>Dominio nuevo y página publicada el 8 de diciembre, con botón al chat de Telegram.</li>
+      </ul></div>
+      <div><h3>Campaña en Meta</h3><ul>
+        <li>16 anuncios (feed e historia) al aire desde el 11 de diciembre, hacia eldatodeportivo.com: 39.769 personas alcanzadas y 64.104 impresiones el primer día.</li>
+        <li>Medición en Meta del clic en «Abre el chat».</li>
+      </ul></div>
+    </div>
+
+    <div class="links"><h3>Dónde se ve</h3><a href="https://www.eldatodeportivo.com" target="_blank" rel="noopener">Landing en vivo: eldatodeportivo.com</a><a href="#anuncios" target="_blank" rel="noopener">Los 16 anuncios</a><a href="https://docs.google.com/document/d/1RDSXlONYfL2xYILx7fyzHFrd8198NUpqAeyp-1sVA74/edit" target="_blank" rel="noopener">Reunión 4-dic (Plan B)</a></div>
+  </div>
+</section>
+
+
+<section class="gal" id="anuncios">
+  <h2>Los 16 anuncios de diciembre</h2>
+  <p class="src">En formato feed (aquí) e historia; al aire en Meta desde el 11 de diciembre. Todos llevan «+18 | Juega con responsabilidad | Aplican T&amp;C».</p>
+  <div class="grid"><figure><img src="anuncios/a1.jpg" alt="Anuncio 1: Y con Juancito te llevas más" loading="lazy" width="420" height="525"><figcaption>1. Y con Juancito te llevas más</figcaption></figure><figure><img src="anuncios/a2.jpg" alt="Anuncio 2: Juega en Juancito y entra al sorteo" loading="lazy" width="420" height="525"><figcaption>2. Juega en Juancito y entra al sorteo</figcaption></figure><figure><img src="anuncios/a3.jpg" alt="Anuncio 3: Tu primera recarga se duplica" loading="lazy" width="420" height="525"><figcaption>3. Tu primera recarga se duplica</figcaption></figure><figure><img src="anuncios/a4.jpg" alt="Anuncio 4: Cada recarga te da 10 % más" loading="lazy" width="420" height="525"><figcaption>4. Cada recarga te da 10 % más</figcaption></figure><figure><img src="anuncios/a5.jpg" alt="Anuncio 5: Te falta dónde jugarlo" loading="lazy" width="420" height="525"><figcaption>5. Te falta dónde jugarlo</figcaption></figure><figure><img src="anuncios/a6.jpg" alt="Anuncio 6: 3 pasos y te llevas más" loading="lazy" width="420" height="525"><figcaption>6. 3 pasos y te llevas más</figcaption></figure><figure><img src="anuncios/a7.jpg" alt="Anuncio 7: Sea cual sea tu equipo" loading="lazy" width="420" height="525"><figcaption>7. Sea cual sea tu equipo</figcaption></figure><figure><img src="anuncios/a8.jpg" alt="Anuncio 8: La pelota se juega en Juancito" loading="lazy" width="420" height="525"><figcaption>8. La pelota se juega en Juancito</figcaption></figure><figure><img src="anuncios/a9.jpg" alt="Anuncio 9: Los dos bonos, para ti" loading="lazy" width="420" height="525"><figcaption>9. Los dos bonos, para ti</figcaption></figure><figure><img src="anuncios/a10.jpg" alt="Anuncio 10: Hoy hay pelota" loading="lazy" width="420" height="525"><figcaption>10. Hoy hay pelota</figcaption></figure><figure><img src="anuncios/a11.jpg" alt="Anuncio 11: Todo en un solo chat" loading="lazy" width="420" height="525"><figcaption>11. Todo en un solo chat</figcaption></figure><figure><img src="anuncios/a12.jpg" alt="Anuncio 12: ¿Tu equipo juega hoy?" loading="lazy" width="420" height="525"><figcaption>12. ¿Tu equipo juega hoy?</figcaption></figure><figure><img src="anuncios/a13.jpg" alt="Anuncio 13: Del primer inning al último out" loading="lazy" width="420" height="525"><figcaption>13. Del primer inning al último out</figcaption></figure><figure><img src="anuncios/a14.jpg" alt="Anuncio 14: Tú sabe’ de pelota" loading="lazy" width="420" height="525"><figcaption>14. Tú sabe’ de pelota</figcaption></figure><figure><img src="anuncios/a15.jpg" alt="Anuncio 15: Todavía estás a tiempo" loading="lazy" width="420" height="525"><figcaption>15. Todavía estás a tiempo</figcaption></figure><figure><img src="anuncios/a16.jpg" alt="Anuncio 16: El clásico se vive en Juancito" loading="lazy" width="420" height="525"><figcaption>16. El clásico se vive en Juancito</figcaption></figure></div>
+</section>
+</div></main>
+
+<footer class="band"><div class="wrap src">Fuentes: Drive de TAS (reportes «La copa del fanático» y «Lidom / Octubre», reuniones del 20 y 27 de noviembre y 4 de diciembre) y Administrador de anuncios de Meta. Preparado por TAS el 11 de diciembre de 2026. Los enlaces a Drive abren para quien tenga acceso a la carpeta de TAS. El reporte del Mundial trae además una cifra de «+11,919 mill» sin etiqueta clara, que no se incluyó.</div></footer>
+
+<script>
+{
+const meses=[
+  {m:'Junio',s:'Mundial',v:2548.70,r:'6.266 registros'},
+  {m:'Octubre',s:'LIDOM',v:2512,r:'2.232 registros'},
+  {m:'Noviembre',s:'LIDOM',v:2487,r:'2.346 registros'},
+  {m:'Diciembre',s:'Al 11-dic',v:244.83,r:'885 registros'}
+];
+const max=Math.max(...meses.map(x=>x.v));
+const f=n=>'USD '+n.toLocaleString('es-CO',{minimumFractionDigits:n?2:0,maximumFractionDigits:2});
+document.getElementById('board').innerHTML=meses.map(x=>{
+  const w=x.v?Math.max(x.v/max*100,6):0;
+  return '<div class="row"><div class="mes">'+x.m+'<small>'+x.s+'</small></div>'+
+    '<div class="track"><div class="bar'+(x.v?'':' zero')+'" style="width:'+(x.v?w:1)+'%"></div>'+(x.v?'':'<span class="lbl" style="color:#B0BBCB">Sin gasto</span>')+'</div>'+
+    '<div class="val"><b class="num">'+f(x.v)+'</b><small>'+x.r+'</small></div></div>';
+}).join('');
+}
+</script>
+</body>
+</html>
