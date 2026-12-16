@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resumen ejecutivo Juancito Sport</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: resumen para el dueño de la marca, decisión primero, cifras claras, sin adornos
+   IDEA la hoja de resumen que acompaña un informe: conclusión arriba, embudo, responsables, cómo se mide
+   PICTURE el embudo de diciembre del anuncio a la apuesta, con barras a escala y los pasos pendientes marcados
+   COLOUR blanco y azul noche de Juancito; rojo Juancito solo para lo que importa
+   TYPE Anton para cifras y títulos + Barlow para texto
+   LAYOUT franja oscura con la conclusión y 4 cifras; debajo, embudo a todo el ancho y luego secciones de dos columnas; en teléfono todo apilado */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#040F23);--ink:light-dark(#0b1630,#eef1f7);--soft:light-dark(#4a5670,#B0BBCB);--line:light-dark(#dde3ec,#1d2a45);--card:light-dark(#f5f7fb,#0a1832);--red:#DE162D;--blue:light-dark(#005FBE,#5aa6ff);--night:#040F23;--todo:light-dark(#fff4e5,#2a2110);--todoInk:light-dark(#8a4b00,#ffc46b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em}
+.band{padding-block:clamp(24px,3.6vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+.top{background:var(--night);color:#F8F9FC}
+.brand{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:#B0BBCB;font-weight:600;margin:0 0 16px}
+.brand b{background:var(--red);color:#fff;padding:2px 10px;border-radius:4px;font-family:Anton,sans-serif;font-weight:400}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:0 0 14px;max-width:20em;text-wrap:balance}
+.lead{font-size:17px;max-width:66ch;color:#d6dcea;margin:0 0 24px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px}
+.kpi div{background:rgba(255,255,255,.07);border-radius:10px;padding:12px 14px}
+.kpi .num{display:block;font-size:clamp(26px,3.2vw,34px);line-height:1.1;white-space:nowrap}
+.kpi span{font-size:14px;color:#c5cddd}
+.kpi .hl{background:var(--red)}.kpi .hl span{color:#fff}
+section{padding-block:clamp(22px,3vw,36px);border-top:1px solid var(--line)}
+section:first-child{border-top:0}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 16px;max-width:70ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--soft);font-weight:600;font-size:13px}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:700;border-bottom:0}
+.funnel{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr) minmax(6.5em,auto);gap:12px;align-items:center}
+.step .lb{font-weight:600;line-height:1.3}
+.step .lb small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.track{height:28px;background:var(--card);border-radius:6px;overflow:hidden}
+.bar{height:100%;background:var(--blue);border-radius:6px;min-width:3px}
+.bar.hot{background:var(--red)}
+.track.todo{background:repeating-linear-gradient(135deg,var(--todo) 0 8px,transparent 8px 16px);border:1px dashed var(--todoInk)}
+.step .v{text-align:right;font-family:Anton,sans-serif;font-size:22px;white-space:nowrap}
+.step .v.todo{font-family:Barlow,sans-serif;font-size:14px;font-weight:700;color:var(--todoInk)}
+.note{font-size:14px;color:var(--soft);margin:12px 0 0}
+.pend{background:var(--todo);color:var(--todoInk);border-radius:8px;padding:10px 14px;margin-top:14px;font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.box h3{margin:0 0 8px;font-size:17px}
+.box ul{margin:0;padding-left:1.1em}
+.box li{margin-bottom:5px}
+.cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+.box.wide{grid-column:1/-1}
+.box.wide ul{columns:2;column-gap:32px}
+.box.wide li{break-inside:avoid}
+@media(max-width:760px){.box.wide ul{columns:1}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,36px)}
+ol.next{margin:0;padding-left:1.3em}
+ol.next li{margin-bottom:8px}
+a{color:var(--blue)}
+.src{font-size:13px;color:var(--soft)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:2px;background:var(--todo);color:var(--todoInk)}
+@media(max-width:760px){.cols,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.track{grid-column:1/-1;grid-row:2}table{font-size:13px}th,td{padding:8px 6px}}
+</style>
+</head>
+<body>
+<header class="top band">
+  <div class="wrap">
+    <p class="brand"><b>Juancito Sport</b> Resumen ejecutivo · 16 de diciembre de 2026 · Preparado por TAS</p>
+    <h1>USD 7.721,87 invertidos desde junio. Desde el 11 de diciembre medimos cada persona, del anuncio hasta la apuesta</h1>
+    <p class="lead">Hasta noviembre medíamos registros a los concursos. Desde el 11 de diciembre la campaña lleva a un chat en Telegram y el sistema de seguimiento muestra quién entra, quién ya era cliente, quién abre cuenta y cuánto juega.</p>
+    <div class="kpi">
+      <div class="hl"><b class="num">USD 7.721,87</b><span>Invertido en anuncios de Meta (jun–16 dic)</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="band"><div class="wrap">
+
+<section>
+  <h2>1. En qué se invirtió y qué trajo</h2>
+  <p class="sub">Solo publicidad pagada en Meta. El detalle de cada mes, con las piezas, las páginas y los documentos, está en el <a href="./">reporte completo</a>.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Mes</th><th>Campaña</th><th class="r">Inversión</th><th class="r">Resultado</th><th class="r">Costo</th></tr></thead>
+    <tbody>
+      <tr><td>Junio</td><td>Mundial · La Copa del Fanático</td><td class="r">USD 2.548,70</td><td class="r">6.266 registros</td><td class="r">USD 0,41</td></tr>
+      <tr><td>Octubre</td><td>LIDOM · concurso TÚ SABE’</td><td class="r">USD 2.512,00</td><td class="r">2.232 registros</td><td class="r">USD 1,13</td></tr>
+      <tr><td>Noviembre</td><td>LIDOM · concurso TÚ SABE’</td><td class="r">USD 1.487,00</td><td class="r">1.346 registros</td><td class="r">USD 1,10</td></tr>
+      <tr><td>Diciembre (al 16)</td><td>Página única + chat en Telegram</td><td class="r">USD 1.174,17</td><td class="r">241 en el bot</td><td class="r">USD 4,87</td></tr>
+    </tbody>
+    <tfoot><tr><td>Total</td><td></td><td class="r">USD 7.721,87</td><td></td><td></td></tr></tfoot>
+  </table></div>
+  <p class="note">Junio a noviembre: costo por registro al concurso. Diciembre: costo por persona que entra al chat del bot, un paso más cerca de la cuenta. Noviembre tenía USD 2.500 de presupuesto: los USD 1.013 que no se gastaron se invierten en diciembre. En noviembre Meta bloqueó nuestro dominio y por eso se frenaron las campañas; en diciembre se cambió a página, anuncios y medición nuevos.</p>
+</section>
+
+<section>
+  <h2>2. Qué impacto está teniendo: diciembre, del anuncio a la apuesta</h2>
+  <p class="sub">Desde el 11 de diciembre, con USD 1.174,17 (RD$72.795) en anuncios. Cada paso dice cuántas personas llegaron y qué parte del paso anterior.</p>
+  <div class="funnel" id="funnel"></div>
+  <p class="note">Barras en escala comprimida para que se vean los pasos pequeños. Meta cuenta 8.502 clics en «Abre el chat» porque una persona puede tocar varias veces; aquí se cuentan personas.</p>
+</section>
+
+<section>
+  <h2>3. Quién se encarga de qué <span class="tag">Propuesta para el acuerdo</span></h2>
+  <p class="sub">Para que cada parte sepa qué responde y qué entrega.</p>
+  <div class="cols">
+    <div class="box wide"><h3>TAS (Ricardo Gutiérrez)</h3><ul>
+      <li>Estrategia de cada temporada y evento deportivo (LIDOM, Mundial, Serie del Caribe…).</li>
+      <li>Narrativa y mecánica de concursos y sorteos.</li>
+      <li>Textos de anuncios, página y mensajes.</li>
+      <li>Diseño de anuncios en formato feed e historia.</li>
+      <li>Página eldatodeportivo.com: montaje, dominio y cambios.</li>
+      <li>Montaje de campañas en Meta: públicos, presupuesto y pruebas A/B.</li>
+      <li>Seguimiento diario de los anuncios y ajustes.</li>
+      <li>Medición del anuncio a la apuesta junto a TeamPicks.</li>
+      <li>Contenido para redes de Juancito.</li>
+      <li>Reporte semanal y reunión de los viernes.</li>
+    </ul></div>
+    <div class="box"><h3>TeamPicks (aliado)</h3><ul>
+      <li>Bot de Telegram «Abre el chat».</li>
+      <li>Picks del día y atención en el chat.</li>
+      <li>Sistema de seguimiento del anuncio a la apuesta.</li>
+    </ul></div>
+    <div class="box"><h3>Juancito Sport</h3><ul>
+      <li>Activar los bonos (100 % bienvenida y 10 % recarga).</li>
+      <li>Conectar sus datos al sistema de seguimiento para confirmar cuentas nuevas y depósitos.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>4. Cómo se va a medir y reportar</h2>
+  <div class="two">
+    <div>
+      <p class="sub" style="margin-bottom:10px">Un reporte cada semana, en la llamada de los viernes con Juancito:</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Qué se mide</th><th>De dónde sale</th></tr></thead>
+        <tbody>
+          <tr><td>Inversión y costo por persona en el chat</td><td>Meta + sistema de seguimiento</td></tr>
+          <tr><td>Personas que conversan con el bot</td><td>Sistema de seguimiento</td></tr>
+          <tr><td>Clientes que ya tenían cuenta</td><td>Sistema de seguimiento</td></tr>
+          <tr><td>Cuentas nuevas en Juancito</td><td>Seguimiento + datos de Juancito</td></tr>
+          <tr><td>Recargas, apuestas y monto jugado</td><td>Seguimiento + datos de Juancito</td></tr>
+          <tr><td>Costo por cuenta nueva y por jugador activo</td><td>Cálculo con lo anterior</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <p class="sub" style="margin-bottom:10px">Próximos pasos:</p>
+      <ol class="next">
+        <li>Reunión de Richard, Angelo, David y Ricardo para resolver dudas y fijar metas (cuentas nuevas y costo por cuenta).</li>
+        <li>Firmar el acuerdo con alcance, responsables, reporte semanal y forma de pago.</li>
+        <li>Primer reporte semanal: viernes 18 de diciembre.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</div></main>
+
+<footer class="band" style="padding-top:0"><div class="wrap src">Fuentes: Administrador de anuncios de Meta y sistema de seguimiento de TeamPicks, cifras al 16-dic-2026; reportes de campaña de TAS. Se muestran solo totales; el detalle por persona queda disponible para validarlo con Juancito. Tasa usada: RD$62 por dólar, la de la inversión en anuncios. Reporte completo: <a href="./">tas-asistencia.github.io/reportes/juancito-2026</a>.</div></footer>
+
+<script>
+{
+const steps=[
+  {l:'Vieron el anuncio',s:'Impresiones',v:173360},
+  {l:'Hicieron clic en el anuncio',s:'RD$2 por clic',v:29403},
+  {l:'Tocaron «Abre el chat»',s:'RD$15 por persona',v:4796},
+  {l:'Entraron al chat del bot',s:'RD$302 por persona',v:241,hot:true},
+  {l:'Ya tenían cuenta en Juancito',s:'Con su ID de cliente',v:37,np:true},
+  {l:'Abrieron cuenta nueva',s:'Con comprobante',v:3,hot:true,np:true},
+  {l:'Jugaron en Juancito',s:'12 jugadas · DOP 9.452',v:3,hot:true,np:true}
+];
+const L=v=>Math.log10(v+1),max=L(steps[0].v);
+const n=v=>v.toLocaleString('es-CO');
+document.getElementById('funnel').innerHTML=steps.map((x,i)=>{
+  const p=i&&!x.np?String(Math.round(x.v/steps[i-1].v*1000)/10).replace('.',','):null;
+  return '<div class="step"><div class="lb">'+x.l+'<small>'+x.s+'</small></div>'+
+    (x.v?'<div class="track"><div class="bar'+(x.hot?' hot':'')+'" style="width:'+Math.max(L(x.v)/max*100,2)+'%"></div></div>':'<div class="track todo"></div>')+
+    '<div class="v">'+n(x.v)+(p?'<small style="display:block;font:600 13px Barlow,sans-serif;color:var(--soft)">'+p+' %</small>':'')+'</div></div>';
+}).join('');
+}
+</script>
+</body>
+</html>
