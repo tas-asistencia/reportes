@@ -68,6 +68,23 @@ ol.next{margin:0;padding-left:1.3em}
 ol.next li{margin-bottom:8px}
 a{color:var(--blue)}
 .src{font-size:13px;color:var(--soft)}
+.go{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:clamp(14px,2.5vw,28px);align-items:center;background:var(--night);color:#F8F9FC;border-radius:12px;padding:14px;margin-top:22px;text-decoration:none;transition:transform .15s}
+.go:hover{transform:translateY(-2px)}
+.go img{width:100%;border-radius:8px;display:block}
+.go h3{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(20px,2.4vw,26px);margin:0 0 4px;color:#fff}
+.go p{margin:0 0 12px;color:#c5cddd;font-size:15px}
+.go .btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;border-radius:6px;padding:8px 16px}
+.shots{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+.shots a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.shots img{width:100%;display:block}
+.shots figcaption{font-size:13px;color:var(--soft);margin-top:6px}
+.shots figure{margin:0}
+h3.h3x{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(20px,2.4vw,24px);margin:26px 0 4px}
+@media(max-width:700px){.go,.shots{grid-template-columns:minmax(0,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:12px;margin:4px 0 14px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stats b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(26px,3vw,32px);line-height:1.1;color:var(--ink,#040F23)}
+.stats span{font-size:14px;color:var(--soft)}
 .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:2px;background:var(--todo);color:var(--todoInk)}
 @media(max-width:760px){.cols,.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.step{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.track{grid-column:1/-1;grid-row:2}table{font-size:13px}th,td{padding:8px 6px}}
@@ -89,7 +106,7 @@ a{color:var(--blue)}
 
 <section>
   <h2>1. En qué se invirtió y qué trajo</h2>
-  <p class="sub">Solo publicidad pagada en Meta. El detalle de cada mes, con las piezas, las páginas y los documentos, está en el <a href="./">reporte completo</a>.</p>
+  <p class="sub">Solo publicidad pagada en Meta. Abajo, en el punto 1.1, está el reporte completo con el detalle de cada mes.</p>
   <div class="scroll"><table>
     <thead><tr><th>Mes</th><th>Campaña</th><th class="r">Inversión</th><th class="r">Resultado</th><th class="r">Costo</th></tr></thead>
     <tbody>
@@ -101,6 +118,10 @@ a{color:var(--blue)}
     <tfoot><tr><td>Total</td><td></td><td class="r">USD 7.721,87</td><td></td><td></td></tr></tfoot>
   </table></div>
   <p class="note">Junio a noviembre: costo por registro al concurso. Diciembre: costo por persona que entra al chat del bot, un paso más cerca de la cuenta. Noviembre tenía USD 2.500 de presupuesto: los USD 1.013 que no se gastaron se invierten en diciembre. En noviembre Meta bloqueó nuestro dominio y por eso se frenaron las campañas; en diciembre se cambió a página, anuncios y medición nuevos.</p>
+  <a class="go" href="./" target="_blank" rel="noopener">
+    <img src="capturas/reporte-completo.jpg" alt="Vista del reporte completo de Juancito Sport" loading="lazy">
+    <div><h3>1.1 Ver el reporte completo</h3><p>Mes a mes: qué se hizo, las campañas, los 16 anuncios de diciembre, las páginas y los documentos de cada etapa.</p><span class="btn">Abrir el reporte completo →</span></div>
+  </a>
 </section>
 
 <section>
@@ -108,10 +129,41 @@ a{color:var(--blue)}
   <p class="sub">Desde el 11 de diciembre, con USD 1.174,17 (RD$72.795) en anuncios. Cada paso dice cuántas personas llegaron y qué parte del paso anterior.</p>
   <div class="funnel" id="funnel"></div>
   <p class="note">Barras en escala comprimida para que se vean los pasos pequeños. Meta cuenta 8.502 clics en «Abre el chat» porque una persona puede tocar varias veces; aquí se cuentan personas.</p>
+  <h3 class="h3x">2.1 El panel de seguimiento, en vivo</h3>
+  <p class="sub" style="margin-bottom:0">Estas cifras salen del panel de TeamPicks, que sigue a cada persona desde el anuncio hasta la apuesta y se actualiza solo. Clic en una imagen para abrirlo (pide usuario).</p>
+  <div class="shots">
+    <figure><a href="https://teampicks.co/casa-aliada/juancito" target="_blank" rel="noopener"><img src="capturas/teampicks-embudo.jpg" alt="Panel de TeamPicks: usuarios y embudo del anuncio a la apuesta" loading="lazy"></a><figcaption>Usuarios y embudo completo, del clic en el anuncio a la jugada.</figcaption></figure>
+    <figure><a href="https://teampicks.co/casa-aliada/juancito" target="_blank" rel="noopener"><img src="capturas/teampicks-conjuntos.jpg" alt="Panel de TeamPicks: resultados por conjunto de anuncios" loading="lazy"></a><figcaption>Qué público trae a la gente que se queda, con su costo.</figcaption></figure>
+  </div>
 </section>
 
 <section>
-  <h2>3. Quién se encarga de qué <span class="tag">Propuesta para el acuerdo</span></h2>
+  <h2>3. Gestión de redes sociales</h2>
+  <p class="sub">Además de la pauta, TAS maneja el Instagram de Juancito (<a href="https://www.instagram.com/juancitosport.do/" target="_blank" rel="noopener">@juancitosport.do</a>): contenido todos los días, cubrimiento de cada juego, sorteos y contenido educativo. Cifras de los últimos 30 días, al 16 de diciembre.</p>
+  <div class="stats">
+    <div><b>24,9 mil</b><span>seguidores; +4.830 desde el 20 de octubre</span></div>
+    <div><b>1.º de 10</b><span>casas de RD en seguidores: el doble que la que sigue</span></div>
+    <div><b>162</b><span>publicaciones en 30 días, unas 38 por semana</span></div>
+    <div><b>5,18 %</b><span>de interacción por publicación (la que sigue: 4,20 %)</span></div>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Etapa</th><th>Qué se hizo en redes</th></tr></thead>
+    <tbody>
+      <tr><td>Mundial y Clásico (jun–oct)</td><td>Contenido de cada partido y sorteos (12 de 12 en el Clásico). El Mundial pasó los 486 mil de alcance. La cuenta pasó de 9,1 mil a 19,2 mil seguidores.</td></tr>
+      <tr><td>LIDOM (oct–dic)</td><td>Publicación y cubrimiento continuo de la temporada, con resultados de cada juego (lo que más interacción trae: 11,5 % por publicación), sorteos (6 de 6 en octubre), humor y contenido educativo.</td></tr>
+      <tr><td>Diciembre</td><td>Cuentas nuevas de Juancito creadas y con su marca, para contenido de datos curiosos del deporte. Reporte mensual de Instagram: publicaciones, interacciones y seguidores.</td></tr>
+    </tbody>
+  </table></div>
+  <h3 class="h3x">3.1 El radar de redes, en vivo</h3>
+  <p class="sub" style="margin-bottom:0">El radar compara cada día el Instagram de Juancito con el de otras 9 casas de apuestas de RD. Clic en una imagen para abrirlo (pide entrar con Google).</p>
+  <div class="shots">
+    <figure><a href="https://juancito.ecosistemaevergreen.com/#/marca/juancito" target="_blank" rel="noopener"><img src="capturas/redes-ficha-juancito.jpg" alt="Radar de redes: ficha de Juancito Sport con seguidores, publicaciones e interacción" loading="lazy"></a><figcaption>La ficha de Juancito: seguidores, publicaciones e interacción.</figcaption></figure>
+    <figure><a href="https://juancito.ecosistemaevergreen.com/#/dashboard/organico" target="_blank" rel="noopener"><img src="capturas/redes-competencia.jpg" alt="Radar de redes: Juancito frente a otras 9 casas de apuestas" loading="lazy"></a><figcaption>Juancito frente a la competencia: primero en seguidores y en «Lo mejor».</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>4. Quién se encarga de qué <span class="tag">Propuesta para el acuerdo</span></h2>
   <p class="sub">Para que cada parte sepa qué responde y qué entrega.</p>
   <div class="cols">
     <div class="box wide"><h3>TAS (Ricardo Gutiérrez)</h3><ul>
@@ -123,7 +175,7 @@ a{color:var(--blue)}
       <li>Montaje de campañas en Meta: públicos, presupuesto y pruebas A/B.</li>
       <li>Seguimiento diario de los anuncios y ajustes.</li>
       <li>Medición del anuncio a la apuesta junto a TeamPicks.</li>
-      <li>Contenido para redes de Juancito.</li>
+      <li>Manejo del Instagram de Juancito: contenido diario, cubrimiento de los juegos y sorteos.</li>
       <li>Reporte semanal y reunión de los viernes.</li>
     </ul></div>
     <div class="box"><h3>TeamPicks (aliado)</h3><ul>
@@ -139,7 +191,7 @@ a{color:var(--blue)}
 </section>
 
 <section>
-  <h2>4. Cómo se va a medir y reportar</h2>
+  <h2>5. Cómo se va a medir y reportar</h2>
   <div class="two">
     <div>
       <p class="sub" style="margin-bottom:10px">Un reporte cada semana, en la llamada de los viernes con Juancito:</p>
@@ -168,7 +220,7 @@ a{color:var(--blue)}
 
 </div></main>
 
-<footer class="band" style="padding-top:0"><div class="wrap src">Fuentes: Administrador de anuncios de Meta y sistema de seguimiento de TeamPicks, cifras al 16-dic-2026; reportes de campaña de TAS. Se muestran solo totales; el detalle por persona queda disponible para validarlo con Juancito. Tasa usada: RD$62 por dólar, la de la inversión en anuncios. Reporte completo: <a href="./">tas-asistencia.github.io/reportes/juancito-2026</a>.</div></footer>
+<footer class="band" style="padding-top:0"><div class="wrap src">Fuentes: Administrador de anuncios de Meta, sistema de seguimiento de TeamPicks y radar de redes de Juancito, cifras al 16-dic-2026; reportes de campaña de TAS. Se muestran solo totales; el detalle por persona queda disponible para validarlo con Juancito. Tasa usada: RD$62 por dólar, la de la inversión en anuncios. Reporte completo: <a href="./">tas-asistencia.github.io/reportes/juancito-2026</a>.</div></footer>
 
 <script>
 {
